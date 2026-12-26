@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CinemaFree - Film e Serie TV</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #071426;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #0b1c33;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.logo {
+  color: #38aaff;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+nav a:hover {
+  color: #38aaff;
+}
+
+.search {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #45617e;
+  background: #132a46;
+  color: white;
+  max-width: 180px;
+}
+
+.hero {
+  padding: 90px 7%;
+  background: linear-gradient(90deg, #071426, #123c68);
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #c4d5e8;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: #168de0;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 13px 22px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+main {
+  padding: 35px 6%;
+}
+
+.section-title {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.movies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 20px;
+}
+
+.movie {
+  background: #10243d;
+  border-radius: 9px;
+  overflow: hidden;
+  transition: transform .2s;
+}
+
+.movie:hover {
+  transform: translateY(-5px);
+}
+
+.poster {
+  height: 210px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+}
+
+.poster1 { background: linear-gradient(140deg,#183d73,#111827); }
+.poster2 { background: linear-gradient(140deg,#752d50,#1a1835); }
+.poster3 { background: linear-gradient(140deg,#24776e,#10243d); }
+.poster4 { background: linear-gradient(140deg,#80512a,#20223b); }
+.poster5 { background: linear-gradient(140deg,#453a85,#101d39); }
+.poster6 { background: linear-gradient(140deg,#31516b,#17202d); }
+
+.movie-info {
+  padding: 13px;
+}
+
+.movie-info h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.movie-info p {
+  color: #a9bfd5;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.movie-info button {
+  width: 100%;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #91a8c0;
+  background: #091a2e;
+  margin-top: 40px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CinemaFree</div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#film">Film</a>
+    <a href="#serie">Serie TV</a>
+  </nav>
+
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="Cerca un titolo..."
+    aria-label="Cerca un titolo"
+  >
+</header>
+
+<section class="hero">
+  <h1>Il tuo cinema, ovunque.</h1>
+  <p>Scopri film e serie TV da guardare gratuitamente.</p>
+  <a class="btn" href="#film">Esplora il catalogo</a>
+</section>
+
+<main>
+  <h2 class="section-title" id="film">🎬 Film in evidenza</h2>
+
+  <div class="movies" id="catalog">
+
+    <article class="movie" data-title="avventura spaziale">
+      <div class="poster poster1">🚀</div>
+      <div class="movie-info">
+        <h3>Avventura spaziale</h3>
+        <p>Fantascienza · Film</p>
+        <button class="btn" onclick="showInfo()">Scopri</button>
+      </div>
+    </article>
+
+    <article class="movie" data-title="notte misteriosa">
+      <div class="poster poster2">🌙</div>
+      <div class="movie-info">
+        <h3>Notte misteriosa</h3>
+        <p>Thriller · Film</p>
+        <button class="btn" onclick="showInfo()">Scopri</button>
+      </div>
+    </article>
+
+    <article class="movie" data-title="il mondo perduto">
+      <div class="poster poster3">🌴</div>
+      <div class="movie-info">
+        <h3>Il mondo perduto</h3>
+        <p>Avventura · Film</p>
+        <button class="btn" onclick="showInfo()">Scopri</button>
+      </div>
+    </article>
+
+    <article class="movie" data-title="missione segreta">
+      <div class="poster poster4">🕵️</div>
+      <div class="movie-info">
+        <h3>Missione segreta</h3>
+        <p>Azione · Film</p>
+        <button class="btn" onclick="showInfo()">Scopri</button>
+      </div>
+    </article>
+
+    <article class="movie" data-title="regno incantato">
+      <div class="poster poster5">🏰</div>
+      <div class="movie-info">
+        <h3>Regno incantato</h3>
+        <p>Fantasy · Film</p>
+        <button class="btn" onclick="showInfo()">Scopri</button>
+      </div>
+    </article>
+
+    <article class="movie" data-title="il grande viaggio">
+      <div class="poster poster6">🌍</div>
+      <div class="movie-info">
+        <h3>Il grande viaggio</h3>
+        <p>Documentario · Film</p>
+        <button class="btn" onclick="showInfo()">Scopri</button>
+      </div>
+    </article>
+
+  </div>
+
+  <h2 class="section-title" id="serie" style="margin-top:45px">
+    📺 Serie TV
+  </h2>
+  <p style="color:#a9bfd5">
+    Presto arriverà una sezione dedicata alle serie TV.
+  </p>
+</main>
+
+<footer>
+  <p>© 2026 CinemaFree - Il cinema per tutti.</p>
+  <p style="margin-top:10px;font-size:12px">
+    Contenuti disponibili nel rispetto delle relative licenze.
+  </p>
+</footer>
+
+<script>
+function showInfo() {
+  alert("Scheda dimostrativa: i contenuti video autorizzati saranno aggiunti prossimamente.");
+}
+
+document.getElementById("search").addEventListener("input", function() {
+  const query = this.value.toLowerCase().trim();
+
+  document.querySelectorAll(".movie").forEach(movie => {
+    const title = movie.dataset.title;
+    movie.classList.toggle("hidden", !title.includes(query));
+  });
+});
+</script>
+
+</body>
+</html>
